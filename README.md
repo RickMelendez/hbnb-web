@@ -40,6 +40,14 @@ npm run typecheck
 
 `.npmrc` sets `legacy-peer-deps`, because npm 11.3 crashes while resolving vitest 5's optional peers.
 
+## Deploy
+
+The site is on Vercel, connected to this GitHub repo, so every merge to `main` publishes automatically and every pull request gets a preview link.
+
+- Set `VITE_API_URL` in the Vercel project's environment variables. The build fails without it, on purpose.
+- `vercel.json` sends every path to `index.html`, so links like `/places/<id>` work when opened directly.
+- Add the production URL to the API's `ALLOWED_ORIGINS`. Preview URLs aren't allowed by default, so previews can show pages but can't load data.
+
 ## Credits
 
 HBnB began as a Holberton School team project. The designs were generated with Grok and built by Ricky Melendez.
