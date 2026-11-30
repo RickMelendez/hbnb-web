@@ -51,3 +51,5 @@ The site is on Vercel, connected to this GitHub repo, so every merge to `main` p
 ## Credits
 
 HBnB began as a Holberton School team project. The designs were generated with Grok and built by Ricky Melendez.
+
+Place photos come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license) and load from Unsplash's image CDN. If a photo fails to load, the card falls back to its gradient.
