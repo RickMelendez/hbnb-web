@@ -2,6 +2,7 @@ import type { NewReview, Place, PrivateUser, Registration, Review } from "./type
 
 const API_URL = import.meta.env.VITE_API_URL;
 const GENERIC_ERROR_MESSAGE = "Something went wrong. Try again.";
+const UNREACHABLE_MESSAGE = "Couldn't reach the server. Try again.";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -11,6 +12,11 @@ export class ApiError extends Error {
     this.name = "ApiError";
     this.status = status;
   }
+}
+
+/** Text to show a person for anything a request threw: the API's own message when there is one. */
+export function toErrorMessage(error: unknown): string {
+  return error instanceof ApiError ? error.message : UNREACHABLE_MESSAGE;
 }
 
 export function getPlaces(): Promise<Place[]> {

@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from "react";
 
-import { addReview, ApiError } from "../api/client";
+import { addReview, toErrorMessage } from "../api/client";
 import type { Review } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 
 const DEFAULT_RATING = "5";
-const UNREACHABLE_MESSAGE = "Couldn't reach the server. Try again.";
 
 type ReviewFormProps = { placeId: string; onAdded: (review: Review) => void };
 
@@ -25,7 +24,7 @@ export function ReviewForm({ placeId, onAdded }: ReviewFormProps) {
       onAdded(await addReview(placeId, { rating: Number(rating), comment }, token));
       setComment("");
     } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : UNREACHABLE_MESSAGE);
+      setError(toErrorMessage(caught));
     } finally {
       setIsSubmitting(false);
     }
