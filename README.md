@@ -2,7 +2,7 @@
 
 The web app for HBnB, a small rental-listing site inspired by Airbnb. Browse places in Puerto Rico, create an account, and leave reviews that are tied to your login. It's built with React, TypeScript, and Vite, and it talks to the [hbnb-api](https://github.com/RickMelendez/hbnb-api) REST backend.
 
-**Live site:** _link added after deploy_. **API and Swagger:** _link added after deploy_.
+**Live site:** [hbnb-web.vercel.app](https://hbnb-web.vercel.app). **API and Swagger:** [hbnb-api.onrender.com](https://hbnb-api.onrender.com).
 
 ![Landing page design](docs/designs/landing.png)
 
