@@ -45,4 +45,26 @@ describe("api client", () => {
 
     await expect(getPlaces()).rejects.toMatchObject({ status: 502, message: "Something went wrong. Try again." });
   });
+
+  it("should treat a successful response that is not json as an error", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("<!doctype html><html></html>", { status: 200 })));
+
+    await expect(getPlaces()).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it("should fail with a clear error when the api url is not configured", async () => {
+    vi.stubEnv("VITE_API_URL", "");
+    vi.stubGlobal("fetch", vi.fn());
+
+    await expect(getPlaces()).rejects.toThrow("VITE_API_URL");
+  });
+
+  it("should ignore a trailing slash in the api url", async () => {
+    vi.stubEnv("VITE_API_URL", "https://api.test/");
+    const fetchMock = mockFetch(200, []);
+
+    await getPlaces();
+
+    expect(fetchMock.mock.calls[0][0]).toBe("https://api.test/places/");
+  });
 });

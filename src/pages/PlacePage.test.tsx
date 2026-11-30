@@ -108,6 +108,16 @@ describe("PlacePage", () => {
     expect(comment.value).toBe("My own place");
   });
 
+  it("should offer to log in again when the token expired mid-session", async () => {
+    vi.mocked(addReview).mockRejectedValue(new ApiError("Login required: Signature has expired", 401));
+    renderPlacePage({ isLoggedIn: true });
+    await userEvent.type(await screen.findByLabelText("Comment"), "Lovely");
+
+    await userEvent.click(screen.getByRole("button", { name: "Add review" }));
+
+    expect((await screen.findByRole("link", { name: /log in again/i })).getAttribute("href")).toBe("/login");
+  });
+
   it("should list a new review after it is added", async () => {
     vi.mocked(addReview).mockResolvedValue({ ...ADA_REVIEW, id: "r2", comment: "Great light." });
     renderPlacePage({ isLoggedIn: true });

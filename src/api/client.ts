@@ -1,6 +1,6 @@
 import type { NewReview, Place, PrivateUser, Registration, Review } from "./types";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const NO_CONTENT = 204;
 const GENERIC_ERROR_MESSAGE = "Something went wrong. Try again.";
 const UNREACHABLE_MESSAGE = "Couldn't reach the server. Try again.";
 
@@ -58,16 +58,24 @@ async function request<T>(path: string, options: RequestOptions = {}, token?: st
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(`${apiBaseUrl()}${path}`, {
     method: options.method ?? "GET",
     headers,
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   const body = await readJson(response);
-  if (!response.ok) {
+  // A 200 with an HTML body means the request never reached the API (for example the
+  // static host's index.html fallback), so it must not be treated as data.
+  if (!response.ok || (body === null && response.status !== NO_CONTENT)) {
     throw new ApiError(errorMessageFrom(body), response.status);
   }
   return body as T;
+}
+
+function apiBaseUrl(): string {
+  const url = import.meta.env.VITE_API_URL;
+  if (!url) throw new Error("VITE_API_URL is not set. Copy .env.example to .env, or set it at build time.");
+  return url.replace(/\/+$/, "");
 }
 
 async function readJson(response: Response): Promise<unknown> {

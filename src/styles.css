@@ -4,8 +4,9 @@
   --color-card: #fffaf3;
   --color-text: #3a2418;
   --color-muted: #7a6656;
-  --color-accent: #c4643b;
-  --color-accent-hover: #ad5530;
+  /* Darker than the designs' #c4643b so text and buttons meet WCAG AA (4.5:1 on page and card). */
+  --color-accent: #a9502b;
+  --color-accent-hover: #8f4222;
   --color-accent-text: #fffaf3;
   --color-border: #ecdcca;
   --color-tag: #f4e2c4;
@@ -78,6 +79,12 @@ h3 {
 
 a {
   color: inherit;
+}
+
+/* One visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .page {
@@ -425,7 +432,6 @@ a {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--color-accent);
-  outline: none;
 }
 
 .form-card .button {
